@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ちいさな学校ネット（ちいがく） パートナー制度のご紹介</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  ちいがく パートナー制度 スライド（HTML版）
+  - 色：notes/ちいがくLP_制作プロンプト.md の「デザインシステム」（DADS ベース）
+  - 文字・余白：profile/slide-design.md
+  - 操作：→ / ← / スペース / クリック右下のボタン / スワイプ。F で全画面。印刷すると全ページが並びます
+  - 写真：img/ フォルダの画像を使用。差し替えは class="ph" の中の <img src> を変える
+-->
+<style>
+:root{
+  --brand:#78C802;        /* 面だけに使う */
+  --brand-text:#507500;   /* 緑の文字・線 */
+  --brand-dark:#3E5A00;   /* 濃い面（白文字可） */
+  --brand-light:#EBFAD9;  /* 薄い緑の面 */
+  --accent:#FFEB3B;       /* マーカー・小さな面だけ */
+  --bg:#FBF8F1;           /* スライド背景（温かいクリーム） */
+  --surface:#FFFFFF;
+  --text:#3D3229;         /* 本文・見出し */
+  --text-sub:#5C4A3A;     /* 補足 */
+  --border:#949494;
+  --peach:#FCE9D6;        /* 写真枠・装飾の温かい面 */
+}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2b2621;overflow:hidden}
+body{font-family:"Noto Sans JP",system-ui,sans-serif;font-weight:400;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b,strong,.b{font-weight:700}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- 舞台 ---------- */
+.deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+
+/* 装飾（情報なし） */
+.deco{position:absolute;border-radius:50%;pointer-events:none}
+.deco.c1{width:520px;height:520px;right:-180px;top:-220px;background:var(--brand-light)}
+.deco.c2{width:220px;height:220px;left:-90px;bottom:-90px;background:var(--peach)}
+.deco.dot{width:28px;height:28px;background:var(--accent)}
+
+/* 見出し */
+.hd{position:absolute;left:96px;top:64px;right:96px;z-index:2}
+.hd .lab{display:inline-block;font-size:20px;font-weight:700;letter-spacing:.22em;color:var(--brand-text);margin-bottom:8px}
+.hd h2{font-size:45px;font-weight:700;line-height:1.4;display:flex;align-items:center;gap:24px}
+.hd h2::before{content:"";width:12px;height:56px;border-radius:6px;background:var(--brand);box-shadow:inset 0 0 0 2px var(--brand-text);flex:none}
+.body{position:absolute;left:96px;right:96px;top:216px;bottom:104px;z-index:2}
+.foot{position:absolute;left:96px;right:96px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--text-sub);z-index:2}
+.foot .pn{font-weight:700;color:var(--brand-text);letter-spacing:.08em}
+
+/* 文字 */
+p{font-size:26px;line-height:1.6}
+.s{font-size:20px;line-height:1.6;color:var(--text-sub)}
+.mk{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 4px}
+.em{color:var(--brand-text);font-weight:700}
+.center{text-align:center}
+
+/* 部品 */
+.card{background:var(--brand-light);border-radius:24px;padding:32px}
+.card.w{background:var(--surface);border:2px solid #D9D2C5}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 24px;font-size:22px;font-weight:700;background:var(--brand-light);color:var(--brand-text);border:2px solid var(--brand-text)}
+.pill.dk{background:var(--brand-dark);color:#fff;border-color:var(--brand-dark)}
+.icn{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--brand);color:#1A1A1A;box-shadow:inset 0 0 0 3px var(--brand-text);flex:none}
+.icn.soft{background:var(--surface);color:var(--brand-text);box-shadow:inset 0 0 0 3px var(--brand-text)}
+.ckl{list-style:none}
+.ckl li{display:flex;align-items:center;gap:20px;font-size:30px;font-weight:700;line-height:1.5;margin-bottom:28px}
+.ckl li .icn{width:48px;height:48px;font-size:30px;background:var(--brand-text);color:#fff;box-shadow:none}
+
+/* 写真枠（あとで差し替え） */
+.ph{position:relative;overflow:hidden;background:
+  radial-gradient(circle at 28% 25%,#FFF6E4 0,transparent 55%),
+  radial-gradient(circle at 80% 85%,#E3F4CC 0,transparent 50%),
+  linear-gradient(140deg,#FBE3CB 0%,#F7EEDC 50%,#E6F3D2 100%)}
+.ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(92,74,58,.10) 1.6px,transparent 1.6px);background-size:28px 28px}
+.ph .ph-l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:78%;text-align:center;font-size:20px;line-height:1.5;color:var(--text-sub);background:rgba(255,255,255,.85);border:2px dashed #B9A68F;border-radius:16px;padding:20px 24px}
+.ph .ph-l svg{width:44px;height:44px;color:var(--text-sub)}
+.ph .ph-l b{font-size:22px;color:var(--text)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.blob1{border-radius:58% 42% 52% 48% / 46% 56% 44% 54%}
+.blob2{border-radius:44% 56% 40% 60% / 58% 42% 58% 42%}
+.blob3{border-radius:50% 50% 46% 54% / 60% 60% 40% 40%}
+.r24{border-radius:24px}
+
+/* ---------- アニメーション ---------- */
+.a{opacity:0}
+.slide.on .a{animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.slide.on .a.zm{animation-name:zm}
+.slide.on .a.lf{animation-name:lf}
+.slide.on .a.rt{animation-name:rt}
+.slide.on .a.pop{animation-name:pop;animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+.slide.on .a.fd{animation-name:fd}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes zm{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes lf{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes rt{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+/* 写真はゆっくりズーム */
+.slide.on .ph>img,.slide.on .ph>.ph-bg{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* マーカーが左から引かれる */
+.mk.anim{background-size:0% 100%;background-repeat:no-repeat}
+.slide.on .mk.anim{animation:mk .8s ease-out forwards;animation-delay:var(--d,0s)}
+@keyframes mk{to{background-size:100% 100%}}
+/* 線を描く */
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.on .draw{animation:draw 1s ease-out forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 棒グラフ（装飾）が伸びる */
+.grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.slide.on .grow{animation:grow .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes grow{to{transform:scaleY(1)}}
+/* ふわふわ */
+.slide.on .float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .a,.slide.on .a{animation:none!important;opacity:1}
+  .slide.on .ph>img,.slide.on .float{animation:none!important}
+  .mk.anim{background-size:100% 100%}.slide.on .mk.anim{animation:none}
+  .draw{stroke-dashoffset:0}.slide.on .draw{animation:none}
+  .grow{transform:none}.slide.on .grow{animation:none}
+  .slide,.slide.on{transition:none}
+}
+
+/* ---------- 操作UI ---------- */
+.ui{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:8px;align-items:center;z-index:10;opacity:.25;transition:opacity .3s}
+.ui:hover,.ui:focus-within{opacity:1}
+.ui button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer}
+.ui button:focus-visible{outline:4px solid #FFD43D;outline-offset:2px;box-shadow:0 0 0 2px #000}
+.ui .cnt{color:#fff;font-size:16px;background:rgba(0,0,0,.45);border-radius:999px;padding:8px 16px;min-width:84px;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--brand);z-index:10;transition:width .4s}
+
+/* ---------- 印刷 ---------- */
+@media print{
+  html,body{height:auto;overflow:visible;background:none}
+  .deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;page-break-after:always}
+  .a{opacity:1!important;animation:none!important}
+  .draw{stroke-dashoffset:0!important;animation:none!important}
+  .grow{transform:none!important;animation:none!important}
+  .mk.anim{background-size:100% 100%!important;animation:none!important}
+  .ui,.bar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- アイコン -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-hands" viewBox="0 0 24 24"><path d="M2.5 9.5c2.5-2.5 6-3.6 9.5-3l4.5.8c1.2.2 1.4 1.8.2 2.2l-4 .8"/><path d="M21.5 9c-1.5-1.6-3.5-2.6-5.5-3"/><path d="M2.5 15.5c3 2.6 7.5 3.4 11.5 2l5-2c1.1-.5.9-2.1-.3-2.2l-4.2.3"/><path d="M21.5 15.5c-1 .4-2 .6-2.5.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="5"/><path d="M7 12.5h10M12 7.5c2 2 2 8 0 10M12 7.5c-2 2-2 8 0 10"/><circle cx="12" cy="3" r="1.4"/><circle cx="3.5" cy="19.5" r="1.4"/><circle cx="20.5" cy="19.5" r="1.4"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><circle cx="9" cy="6" r="3"/><circle cx="16.5" cy="11" r="2.2"/><path d="M3.5 21v-3a5.5 5.5 0 0 1 9-4.2M13 21v-1.5a3.5 3.5 0 0 1 7 0V21"/></symbol>
+    <symbol id="i-househeart" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M12 17s-3.5-2.2-3.5-4.3a1.8 1.8 0 0 1 3.5-.6 1.8 1.8 0 0 1 3.5.6C15.5 14.8 12 17 12 17z"/></symbol>
+    <symbol id="i-handheart" viewBox="0 0 24 24"><path d="M12 10s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8C15 8.2 12 10 12 10z"/><path d="M3 14h3l4 1.5h4a1.5 1.5 0 0 1 0 3h-4"/><path d="M6 20.5l3 .5h6.5l5-4a1.5 1.5 0 0 0-2-2.2L15 17"/><path d="M3 13v8.5"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="10" cy="7.5" r="3.5"/><path d="M3.5 21v-1.5a6.5 6.5 0 0 1 13 0V21"/><path d="M17.5 3.8a2 2 0 1 1 2.6 2.4c-.7.3-1.1.8-1.1 1.6M19 10.5v.1"/></symbol>
+    <symbol id="i-yen" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 7l3 4 3-4M12 11v5M9.5 12.5h5M9.5 15h5"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 21h19M5 21V11l7-4 7 4v10"/><path d="M12 7V2.8l3 1.1-3 1.1"/><path d="M10 21v-5h4v5"/><circle cx="12" cy="11.6" r="1.4"/><path d="M6.8 14h1.8M15.4 14h1.8M6.8 17h1.8M15.4 17h1.8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3.5 4.5h12v8h-7l-3.5 3v-3H3.5z"/><path d="M15.5 8.5h5v8h-1.5v3l-3.5-3h-5.5v-4"/></symbol>
+    <symbol id="i-dochand" viewBox="0 0 24 24"><path d="M8 2.5h8l3 3V14H8z"/><path d="M10.5 7h6M10.5 10h6"/><path d="M2.5 15h3l3.5 1.2h3.5a1.3 1.3 0 0 1 0 2.6H9.5M5.5 21.5l3.5.5h5l5.5-3.5a1.4 1.4 0 0 0-1.5-2.3l-3.5 1.8"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="10" rx="1"/><path d="M2.5 19h19l-2.5-4.5H5z"/><path d="M9 9.5c1.1-.6 2-.6 3 0 1-.6 1.9-.6 3 0"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><circle cx="9" cy="8.5" r="2"/><path d="M5.5 14a3.5 3.5 0 0 1 7 0"/><path d="M14.5 7.5h4M14.5 10.5h4M8 21h8M12 16.5V21"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 20l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 11l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M1.5 9l3.5-2 4 1.2L13 6.5l5 1.3 4.5-1.3"/><path d="M22.5 6.5v7.5l-3.5 1.5M1.5 9v6l3 1.5"/><path d="M13 6.5l-4 3.2a1.4 1.4 0 0 0 1.8 2.1l2.7-1.6 5.5 5a1.3 1.3 0 0 1-1.8 1.8l-2.7-2.4M17.2 17.4a1.3 1.3 0 0 1-1.8 1.7l-2-1.8M14.3 18.8a1.3 1.3 0 0 1-1.8 1.6L7 15.8"/></symbol>
+    <symbol id="i-meet" viewBox="0 0 24 24"><circle cx="5.5" cy="8.5" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18.5" cy="8.5" r="2.2"/><path d="M2 21h20M4.5 21v-4h15v4"/><path d="M2 15.5a3.5 3.5 0 0 1 7 0M8.5 13a3.5 3.5 0 0 1 7 0M15 15.5a3.5 3.5 0 0 1 7 0"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.1"/></symbol>
+    <symbol id="i-calcheck" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.2l2 2 4-4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M12 3.5C6.5 3.5 2.5 7 2.5 11c0 3.4 2.8 6.2 6.8 6.9L9 21l4.6-3.1C18.3 17.4 21.5 14.6 21.5 11c0-4-4-7.5-9.5-7.5z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20.5h2M20.5 14v2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M10 8.5L7.5 11l2.5 2.5M14 8.5l2.5 2.5-2.5 2.5M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-suitcase" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M12 11v5M15 11v5M8 20v1.5M16 20v1.5"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><path d="M4.5 21.5a7.5 7.5 0 0 1 15 0"/><path d="M10 8h.01M14 8h.01M10.3 10.6a2.4 2.4 0 0 0 3.4 0M9.5 4.5c1-1.2 3.5-1.5 5 .3"/></symbol>
+    <symbol id="i-parent" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><path d="M7.5 9c-.5-6 9.5-6 9 0l.5 5M7.5 9L7 14"/><path d="M4.5 21.5a7.5 7.5 0 0 1 15 0"/><path d="M10.3 10.6a2.4 2.4 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><path d="M4.5 21.5a7.5 7.5 0 0 1 15 0"/><circle cx="10.1" cy="8.3" r="1.3"/><circle cx="13.9" cy="8.3" r="1.3"/><path d="M11.4 8.3h1.2M10 17l2 2 2-2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 7.5h3.5l2-2.5h6l2 2.5h3.5V19h-17z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-qa" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M5 13.5L3 17l4-1.5"/><circle cx="16" cy="15" r="5"/><path d="M19.5 18.5l1.5 3-3.5-1.3"/><path d="M8 11l2-4 2 4M8.7 9.7h2.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.8"/><circle cx="12" cy="6.5" r="2.8"/><circle cx="17" cy="8" r="2.8"/><path d="M2 19a5 5 0 0 1 10 0M7 17.5a5 5 0 0 1 10 0M12 19a5 5 0 0 1 10 0"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 7.5l3 4 3-4M12 11.5v5M9.5 12.5h5M9.5 15h5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11v3"/><path d="M20 11h-4a2 2 0 0 0 0 4h4z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17M7 17v-4M12 17V9.5M17 17V6.5"/><path d="M4.5 12l5-4 4 2 6-5.5M16 4.5h3.5V8"/></symbol>
+    <symbol id="i-person-pc" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.5"/><path d="M5.5 16a6.5 6.5 0 0 1 13 0"/><rect x="7" y="13" width="10" height="6.5" rx="1"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- ============ 01 表紙 ============ -->
+<section class="slide" aria-label="1 表紙">
+  <div class="ph a fd" style="position:absolute;left:0;top:0;width:1120px;height:1080px;clip-path:ellipse(100% 78% at 0% 50%)">
+    <img src="img/cover_teacher_kids.webp" alt="木の机を囲み、笑顔で話す女性の先生と子どもたち">
+  </div>
+  <div class="deco c1" style="right:-200px;top:-240px" aria-hidden="true"></div>
+  <div class="deco dot float" style="right:180px;top:300px" aria-hidden="true"></div>
+  <div class="deco" style="width:160px;height:160px;right:-40px;bottom:-40px;background:var(--peach)" aria-hidden="true"></div>
+  <div style="position:absolute;left:1150px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:2">
+    <div class="a pop" style="--d:.5s;width:120px;height:120px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;color:var(--brand-text);margin-bottom:40px;box-shadow:inset 0 0 0 3px var(--brand-text)">
+      <svg class="i" style="width:72px;height:72px"><use href="#i-hands"/></svg>
+    </div>
+    <p class="a" style="--d:.7s;font-size:26px;color:var(--text-sub);line-height:1.6">ちいさなフリースクールを開きたい方のための、<br>認定・開業支援・ネットワーク制度</p>
+    <h1 class="a" style="--d:.95s;font-size:64px;font-weight:700;line-height:1.4;margin-top:24px;letter-spacing:.04em">ちいさな学校ネット</h1>
+    <p class="a" style="--d:1.15s;font-size:36px;font-weight:700;color:var(--brand-text);letter-spacing:.1em">〜 ちいがく 〜</p>
+    <div class="a zm" style="--d:1.4s;margin-top:40px"><span class="pill dk" style="font-size:28px;padding:12px 40px">パートナー制度のご紹介</span></div>
+  </div>
+</section>
+
+<!-- ============ 02 ちいがくとは ============ -->
+<section class="slide" aria-label="2 ちいがくとは">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">ABOUT</span><h2>ちいさな学校ネット（ちいがく）とは</h2></div>
+  <div class="body">
+    <p class="a center" style="--d:.2s;font-size:30px;line-height:1.7">ちいさなフリースクール（学校）を開きたい人が、<br><b class="mk anim" style="--d:.8s">あなたらしい学校をつくり</b>、全国の仲間と繋がりながら<b class="mk anim" style="--d:1.1s">長く続けていくための制度</b>です</p>
+    <div style="display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;gap:16px;align-items:stretch;margin-top:40px">
+      <div class="a" style="--d:.5s;display:flex;flex-direction:column;gap:16px">
+        <div class="card w center" style="flex:1;padding:28px 24px">
+          <p style="font-size:22px;font-weight:700;color:var(--brand-text);letter-spacing:.15em">STEP 01</p>
+          <div class="icn" style="width:104px;height:104px;margin:16px auto;font-size:56px"><svg class="i"><use href="#i-book"/></svg></div>
+          <p style="font-size:32px;font-weight:700">学ぶ</p>
+          <p style="font-size:22px;color:var(--text-sub);margin-top:8px">認定講習（オンライン1時間＋面談30分）で、開業前に知っておくべきことを学ぶ</p>
+        </div>
+        <div class="card center" style="padding:16px"><p class="s" style="color:var(--text)">提携料</p><p style="font-size:36px;font-weight:700;color:var(--brand-text);line-height:1.3">月 5,000円</p></div>
+      </div>
+      <div class="a fd" style="--d:.8s;display:flex;align-items:center;justify-content:center;color:var(--brand-text);font-size:48px;padding-bottom:120px"><svg class="i"><use href="#i-arrow"/></svg></div>
+      <div class="a" style="--d:.9s;display:flex;flex-direction:column;gap:16px">
+        <div class="card w center" style="flex:1;padding:28px 24px">
+          <p style="font-size:22px;font-weight:700;color:var(--brand-text);letter-spacing:.15em">STEP 02</p>
+          <div class="icn" style="width:104px;height:104px;margin:16px auto;font-size:56px"><svg class="i"><use href="#i-list"/></svg></div>
+          <p style="font-size:32px;font-weight:700">つくる</p>
+          <p style="font-size:22px;color:var(--text-sub);margin-top:8px">開業支援サポーターと一緒に、開校準備と集客を進める</p>
+        </div>
+        <div class="card center" style="padding:16px"><p class="s" style="color:var(--text)">加盟金</p><p style="font-size:36px;font-weight:700;color:var(--brand-text);line-height:1.3">なし</p></div>
+      </div>
+      <div class="a fd" style="--d:1.2s;display:flex;align-items:center;justify-content:center;color:var(--brand-text);font-size:48px;padding-bottom:120px"><svg class="i"><use href="#i-arrow"/></svg></div>
+      <div class="a" style="--d:1.3s;display:flex;flex-direction:column;gap:16px">
+        <div class="card w center" style="flex:1;padding:28px 24px">
+          <p style="font-size:22px;font-weight:700;color:var(--brand-text);letter-spacing:.15em">STEP 03</p>
+          <div class="icn" style="width:104px;height:104px;margin:16px auto;font-size:56px"><svg class="i"><use href="#i-globe"/></svg></div>
+          <p style="font-size:32px;font-weight:700">つながる</p>
+          <p style="font-size:22px;color:var(--text-sub);margin-top:8px">教育パートナーとして、月1回の交流会や教育サービスで全国の提携校とつながる</p>
+        </div>
+        <div class="card center" style="padding:16px"><p class="s" style="color:var(--text)">契約期間</p><p style="font-size:36px;font-weight:700;color:var(--brand-text);line-height:1.3">契約の縛りなし</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">02</span></div>
+</section>
+
+<!-- ============ 03 こんな想い ============ -->
+<section class="slide" aria-label="3 こんな想いはありませんか">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">YOUR WISH</span><h2>こんな想いはありませんか</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 640px 1fr;gap:48px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <div class="card center a lf" style="--d:.7s"><svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-pc"/></svg><p style="margin-top:12px">わが子と同じように、<br>不登校に悩む家族の力になりたい</p></div>
+      <div class="card center a lf" style="--d:1.3s"><svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-househeart"/></svg><p style="margin-top:12px">地域の子どもたちの<br>居場所をつくりたい</p></div>
+    </div>
+    <div class="ph blob1 a zm" style="--d:.2s;height:720px">
+      <img src="img/worry_woman.jpg" alt="あごに指を当てて考えこむ女性のイラスト" style="object-fit:contain;background:#fff;padding:48px">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <div class="card center a rt" style="--d:1s"><svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-handheart"/></svg><p style="margin-top:12px">子育ての経験を、<br>誰かのために生かしたい</p></div>
+      <div class="card center a rt" style="--d:1.6s;background:var(--surface);border:2px solid var(--brand-text)"><svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-question"/></svg><p style="margin-top:12px">でも、<br><b>何から始めていいかわからない</b></p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">03</span></div>
+</section>
+
+<!-- ============ 04 不登校35万人 ============ -->
+<section class="slide" aria-label="4 居場所を探している子どもがこんなにいます">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">BACKGROUND</span><h2>居場所を探している子どもが、こんなにいます</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 760px;gap:64px;align-items:center">
+    <div>
+      <div class="card a zm" style="--d:.2s;padding:40px 48px">
+        <p style="font-size:36px;font-weight:700">小・中学生の不登校は</p>
+        <p style="font-weight:700;line-height:1.1;margin:8px 0"><span style="font-size:40px">約</span><span class="count" data-to="35" style="font-size:160px;color:var(--brand-text);letter-spacing:-.02em">35</span><span style="font-size:48px">万人</span></p>
+        <p class="s" style="color:var(--text)">（353,970人／文部科学省 令和6年度調査）</p>
+      </div>
+      <p class="a" style="--d:1.2s;font-size:40px;font-weight:700;margin-top:40px"><span class="mk anim" style="--d:1.6s">12年連続</span>で増え続けています</p>
+      <p class="a" style="--d:1.6s;margin-top:24px;color:var(--text-sub)">子どもの居場所も、孤独を抱える保護者の支えも、<br>まだ足りていません。</p>
+    </div>
+    <svg viewBox="0 0 760 640" style="width:100%" aria-hidden="true">
+      <rect x="20" y="590" width="720" height="28" rx="14" fill="#D9D2C5"/>
+      <rect class="grow" style="--d:.5s" x="80" y="490" width="110" height="100" rx="16" fill="#C7E89A"/>
+      <rect class="grow" style="--d:.7s" x="250" y="410" width="110" height="180" rx="16" fill="#A6DA5C"/>
+      <rect class="grow" style="--d:.9s" x="420" y="320" width="110" height="270" rx="16" fill="#8DCF2C"/>
+      <rect class="grow" style="--d:1.1s" x="590" y="220" width="110" height="370" rx="16" fill="#78C802" stroke="#507500" stroke-width="3"/>
+      <g class="a" style="--d:1.4s" fill="#5C4A3A"><circle cx="135" cy="372" r="30"/><path d="M93 490c0-48 18-74 42-74s42 26 42 74z"/></g>
+      <g class="a" style="--d:1.6s" fill="#5C4A3A"><circle cx="305" cy="292" r="30"/><path d="M263 410c0-48 18-74 42-74s42 26 42 74z"/></g>
+      <g class="a" style="--d:1.8s" fill="#5C4A3A"><circle cx="475" cy="202" r="30"/><path d="M433 320c0-48 18-74 42-74s42 26 42 74z"/></g>
+      <path class="draw" style="--d:2s" pathLength="1" d="M90 250 Q 330 200 560 70" stroke="#507500" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path class="draw" style="--d:2.6s" pathLength="1" d="M500 62 L565 66 L548 128" stroke="#507500" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g class="a pop" style="--d:2.3s"><path d="M645 110v70M610 145h70" stroke="#507500" stroke-width="20" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <p class="s a fd" style="--d:2s;position:absolute;right:96px;bottom:80px;z-index:2">※文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査」（353,970人）</p>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">04</span></div>
+</section>
+
+<!-- ============ 05 フランチャイズへの違和感 ============ -->
+<section class="slide" aria-label="5 通常のフランチャイズ展開への違和感">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">STORY</span><h2>通常のフランチャイズ展開への違和感</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:640px 1fr;gap:64px">
+    <div class="ph r24 a zm" style="--d:.2s">
+      <img src="img/alone_child.webp" alt="窓辺の椅子にひとりで座る、さみしそうな子どものイラスト">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;justify-content:center">
+      <p class="a" style="--d:.5s;display:flex;align-items:center;gap:16px;color:var(--text-sub)"><svg class="i" style="font-size:48px;color:var(--brand-text)"><use href="#i-qa"/></svg>あるフランチャイズの説明会で質問したときのこと</p>
+      <div class="a rt" style="--d:1s;display:flex;align-items:center;gap:24px;justify-content:flex-end">
+        <div style="background:var(--brand-light);border-radius:32px 32px 8px 32px;padding:28px 40px"><p>フランチャイズ事業を始める理由はなんですか？</p></div>
+        <div class="ph" style="width:120px;height:120px;border-radius:50%;flex:none"><img src="img/endo.webp" alt="代表 遠藤" style="object-position:50% 28%"></div>
+      </div>
+      <p class="a fd" style="--d:1.8s;font-size:22px;color:var(--text-sub);margin-left:144px">回答は……</p>
+      <div class="a lf" style="--d:2.4s;display:flex;align-items:center;gap:24px">
+        <div class="icn soft" style="width:120px;height:120px;font-size:64px"><svg class="i"><use href="#i-person-pc"/></svg></div>
+        <div style="background:var(--surface);border:2px solid var(--border);border-radius:32px 32px 32px 8px;padding:28px 40px"><p style="font-size:32px;font-weight:700">「教育への熱い思いがあるからです！」</p></div>
+      </div>
+      <div class="a" style="--d:3.2s;margin-top:16px;text-align:center">
+        <p style="font-size:30px;line-height:1.7">教育への熱があるのは当たり前。<br>しかし、そのモデルは<b class="mk anim" style="--d:3.8s">事業者が儲からない仕組み</b>で、<br>収益の説明は一切ありませんでした</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">05</span></div>
+</section>
+
+<!-- ============ 06 サービス提供者の幸せ ============ -->
+<section class="slide" aria-label="6 私たちはサービス提供者の幸せから考えます">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">PHILOSOPHY</span><h2>私たちは、サービス提供者の幸せから考えます</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:680px 1fr;gap:64px;align-items:center;bottom:200px">
+    <div class="ph blob2 a zm" style="--d:.2s;height:620px">
+      <img src="img/bbgarden_class_people.webp" alt="B.Bgarden の教室で、代表と子どもたちが笑顔で写っている様子" style="object-position:50% 60%">
+    </div>
+    <div class="card" style="padding:40px 48px;text-align:center">
+      <p class="a" style="--d:.5s">事業者が潤わなければ、事業は続かない</p>
+      <svg class="i a fd" style="--d:.9s;font-size:44px;color:var(--brand-text);margin:8px 0"><use href="#i-down"/></svg>
+      <p class="a" style="--d:1.1s">事業が続かなければ、<br>通ってくれている子どもたちの居場所がなくなる</p>
+      <svg class="i a fd" style="--d:1.5s;font-size:44px;color:var(--brand-text);margin:8px 0"><use href="#i-down"/></svg>
+      <p class="a" style="--d:1.7s">子どもたちにとっての<b>「母校」</b>が、なくなってしまう</p>
+      <p class="a fd" style="--d:2.1s;font-size:48px;font-weight:700;color:var(--brand-text);line-height:1.2;margin:8px 0" aria-label="つまり">＝</p>
+      <p class="a zm" style="--d:2.4s;font-size:30px;font-weight:700">サービスの提供者が<br>しっかり潤い、幸せになることが最も大切</p>
+    </div>
+  </div>
+  <p class="a" style="--d:3s;position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:48px;font-weight:700;z-index:2">結果的に、<span class="em mk anim" style="--d:3.5s">子どもたちの幸せ</span>につながります</p>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">06</span></div>
+</section>
+
+<!-- ============ 07 十人十色 ============ -->
+<section class="slide" aria-label="7 教育は十人十色。だから、あなたらしい学校を">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="deco dot float" style="right:220px;top:120px" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">FREEDOM</span><h2>教育は十人十色。だから、あなたらしい学校を</h2></div>
+  <div class="body">
+    <p class="a" style="--d:.2s;font-size:32px;font-weight:700">教育は<span class="em">十人十色</span>。</p>
+    <p class="a" style="--d:.4s">一般的なフランチャイズのように教育を<b>「システム化」</b>することはしません。</p>
+    <p class="a" style="--d:.6s;margin-top:16px">教育方針も、カリキュラムも、月謝も、スクール名も。<b class="mk anim" style="--d:1.2s">すべてあなたが決めます。</b></p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:48px">
+      <div class="card center a pop" style="--d:1.2s;padding:40px 24px"><svg class="i" style="font-size:80px;color:var(--brand-text)"><use href="#i-book"/></svg><p style="font-size:32px;font-weight:700;margin-top:16px">教育方針</p></div>
+      <div class="card center a pop" style="--d:1.4s;padding:40px 24px"><svg class="i" style="font-size:80px;color:var(--brand-text)"><use href="#i-list"/></svg><p style="font-size:32px;font-weight:700;margin-top:16px">カリキュラム</p></div>
+      <div class="card center a pop" style="--d:1.6s;padding:40px 24px"><svg class="i" style="font-size:80px;color:var(--brand-text)"><use href="#i-yen"/></svg><p style="font-size:32px;font-weight:700;margin-top:16px">月謝</p></div>
+      <div class="card center a pop" style="--d:1.8s;padding:40px 24px"><svg class="i" style="font-size:80px;color:var(--brand-text)"><use href="#i-school"/></svg><p style="font-size:32px;font-weight:700;margin-top:16px">スクール名</p></div>
+    </div>
+    <p class="a zm center" style="--d:2.3s;font-size:57px;font-weight:700;margin-top:56px;letter-spacing:.06em"><span class="mk">長期契約の縛り一切なし</span></p>
+    <p class="a fd center" style="--d:2.7s;font-size:22px;color:var(--text-sub);margin-top:16px">※子どもと関わる以上、守るべきことがあります。認定講習でじっくりお伝えします。</p>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">07</span></div>
+</section>
+
+<!-- ============ 08 ネットワーク ============ -->
+<section class="slide" aria-label="8 ちいさな学校×おおきなネットワーク">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">NETWORK</span><h2>ちいさな学校 × おおきなネットワーク</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:760px 1fr;gap:64px;align-items:center">
+    <svg viewBox="0 0 760 760" style="width:100%;max-height:760px" role="img" aria-label="8つの小さな学校が、線で互いにつながって大きな輪になっている図">
+      <g id="net-lines" stroke="#507500" stroke-width="3" fill="none"></g>
+      <g id="net-nodes"></g>
+    </svg>
+    <div class="card" style="padding:48px 56px">
+      <ul class="ckl a" style="--d:.4s">
+        <li style="font-size:28px;align-items:flex-start"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span><span>提携校同士で月1回の交流会や運動会などの各種イベントを開催<br><span class="s">（子どもの参加は任意）</span></span></li>
+        <li style="font-size:28px"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span>子ども同士だけでなく、事業者同士もつながれる</li>
+      </ul>
+      <svg class="i a fd" style="--d:2.4s;display:block;margin:8px auto 24px;font-size:72px;color:var(--brand-text)"><use href="#i-down"/></svg>
+      <p class="a zm center" style="--d:2.7s;font-size:32px;font-weight:700;line-height:1.5"><span class="mk anim" style="--d:3.1s">小さな学校が集まり、大きなネットワークになる</span></p>
+      <p class="a center" style="--d:3.2s;font-size:40px;font-weight:700;margin-top:16px">この制度の最大の価値です</p>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">08</span></div>
+</section>
+
+<!-- ============ 09 できることが増える ============ -->
+<section class="slide" aria-label="9 つながるから、小さな学校でもできることが増える">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">CONNECT</span><h2>つながるから、小さな学校でもできることが増える</h2></div>
+  <div class="body">
+    <svg viewBox="0 0 1200 420" style="display:block;width:1240px;margin:-24px auto 0" role="img" aria-label="ひとつの学校の得意なこと（学習会・プログラミング・留学）が、ほかの学校に届く図">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#507500"/></marker></defs>
+      <g id="hub"></g>
+    </svg>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:16px">
+      <div class="card a" style="--d:1.8s;display:flex;gap:24px;align-items:center"><div class="icn" style="width:80px;height:80px;font-size:44px"><svg class="i"><use href="#i-book"/></svg></div><p>学習指導が得意な学校が、週1回オンライン学習会を開催</p></div>
+      <div class="card a" style="--d:2s;display:flex;gap:24px;align-items:center"><div class="icn" style="width:80px;height:80px;font-size:44px;background:var(--accent);box-shadow:inset 0 0 0 3px #5C4A3A"><svg class="i"><use href="#i-code"/></svg></div><p>プログラミングをやりたい子には、B.Bgarden のプログラミング教育を届ける</p></div>
+      <div class="card a" style="--d:2.2s;display:flex;gap:24px;align-items:center"><div class="icn" style="width:80px;height:80px;font-size:44px;background:var(--text-sub);color:#fff;box-shadow:none"><svg class="i"><use href="#i-suitcase"/></svg></div><p>希望者に留学の機会を提供（セブ島留学、シンガポールの STEAM キャンプなど）</p></div>
+    </div>
+    <p class="a center" style="--d:2.6s;font-size:30px;margin-top:40px">月1回のイベントや留学の機会は、保護者に伝えられる<b class="mk anim" style="--d:3s">大きな魅力</b> → 集客にもつながります</p>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">09</span></div>
+</section>
+
+<!-- ============ 10 幸せになる仕組み ============ -->
+<section class="slide" aria-label="10 関わる人たちが幸せになる仕組み">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">HAPPINESS CYCLE</span><h2>関わる人たちが幸せになる仕組み</h2></div>
+  <div class="body">
+    <svg viewBox="0 0 600 600" style="position:absolute;left:50%;top:50%;width:620px;transform:translate(-50%,-50%)" aria-hidden="true">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#507500"/></marker></defs>
+      <g fill="none" stroke="#507500" stroke-width="7" stroke-linecap="round">
+        <path class="draw" data-mk="url(#ah2)" style="--d:.9s" pathLength="1" d="M375 105 A230 230 0 0 1 495 225"/>
+        <path class="draw" data-mk="url(#ah2)" style="--d:1.6s" pathLength="1" d="M495 375 A230 230 0 0 1 375 495"/>
+        <path class="draw" data-mk="url(#ah2)" style="--d:2.3s" pathLength="1" d="M225 495 A230 230 0 0 1 105 375"/>
+        <path class="draw" data-mk="url(#ah2)" style="--d:3s" pathLength="1" d="M105 225 A230 230 0 0 1 225 105"/>
+      </g>
+    </svg>
+    <!-- 子どもたち（上） -->
+    <div style="position:absolute;left:50%;top:150px;transform:translate(-50%,-50%)"><div class="a pop" style="--d:.4s"><div class="icn" style="width:150px;height:150px;font-size:88px"><svg class="i"><use href="#i-child"/></svg></div></div></div>
+    <div class="a center" style="--d:.6s;position:absolute;left:0;right:0;top:-24px"><p style="font-size:30px;font-weight:700">子どもたち</p><p>安心できる小さな居場所と、全国の仲間との交流</p></div>
+    <!-- 保護者（右） -->
+    <div style="position:absolute;left:calc(50% + 230px);top:380px;transform:translate(-50%,-50%)"><div class="a pop" style="--d:1.3s"><div class="icn soft" style="width:150px;height:150px;font-size:88px"><svg class="i"><use href="#i-parent"/></svg></div></div></div>
+    <div class="a rt" style="--d:1.5s;position:absolute;left:calc(50% + 340px);right:0;top:310px"><p style="font-size:30px;font-weight:700">保護者</p><p>子どもの居場所と、<br>保護者同士のつながり</p></div>
+    <!-- 運営者（下） -->
+    <div style="position:absolute;left:50%;top:610px;transform:translate(-50%,-50%)"><div class="a pop" style="--d:2s"><div class="icn" style="width:150px;height:150px;font-size:88px;background:var(--accent);box-shadow:inset 0 0 0 3px #5C4A3A"><svg class="i"><use href="#i-teacher"/></svg></div></div></div>
+    <div class="a center" style="--d:2.2s;position:absolute;left:calc(50% + 120px);right:0;top:620px;text-align:left"><p style="font-size:30px;font-weight:700">運営者（あなた）</p><p>教育への思いを、<br><span class="mk anim" style="--d:2.6s">暮らしが成り立つ仕事</span>にできる</p></div>
+    <!-- B.Bgarden（左） -->
+    <div style="position:absolute;left:calc(50% - 230px);top:380px;transform:translate(-50%,-50%)"><div class="a pop" style="--d:2.7s"><div class="icn" style="width:150px;height:150px;font-size:88px;background:var(--brand-dark);color:#fff;box-shadow:none"><svg class="i"><use href="#i-school"/></svg></div></div></div>
+    <div class="a lf" style="--d:2.9s;position:absolute;left:0;right:calc(50% + 340px);top:310px;text-align:right"><p style="font-size:30px;font-weight:700">B.Bgarden</p><p>理念に共感する仲間と、<br>新しい挑戦ができる<br>コミュニティが育つ</p></div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">10</span></div>
+</section>
+
+<!-- ============ 11 収益モデル ============ -->
+<section class="slide" aria-label="11 収益モデル（試算例）">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">MODEL</span><h2>収益モデル（試算例）</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:720px 4px 1fr;gap:64px">
+    <div style="display:flex;flex-direction:column;align-items:stretch">
+      <div class="card a lf" style="--d:.3s;display:flex;align-items:center;gap:24px;padding:20px 40px"><svg class="i" style="font-size:64px;color:var(--brand-text)"><use href="#i-users"/></svg><p style="font-size:36px;font-weight:700">月謝5万円 × 生徒3名</p></div>
+      <svg class="i a fd" style="--d:.6s;font-size:40px;color:var(--brand-text);margin:8px auto"><use href="#i-down"/></svg>
+      <div class="card a lf" style="--d:.8s;display:flex;align-items:center;gap:24px;padding:20px 40px"><svg class="i" style="font-size:64px;color:var(--brand-text)"><use href="#i-coin"/></svg><p style="font-size:40px;font-weight:700">売上 15万円</p></div>
+      <svg class="i a fd" style="--d:1.1s;font-size:40px;color:var(--brand-text);margin:8px auto"><use href="#i-down"/></svg>
+      <div class="card a lf" style="--d:1.3s;display:flex;align-items:center;gap:24px;padding:20px 40px"><svg class="i" style="font-size:64px;color:var(--brand-text)"><use href="#i-wallet"/></svg><p style="font-size:36px;font-weight:700">運用費 月2万円</p></div>
+      <svg class="i a fd" style="--d:1.6s;font-size:40px;color:var(--brand-text);margin:8px auto"><use href="#i-down"/></svg>
+      <div class="a zm" style="--d:1.8s;display:flex;align-items:center;gap:24px;padding:20px 40px;background:#FFF6C7;border:3px solid #B78F00;border-radius:24px"><svg class="i" style="font-size:72px;color:var(--text)"><use href="#i-chart"/></svg><div><p style="font-size:44px;font-weight:700;line-height:1.3">収益 <span class="count" data-to="13" style="font-size:72px;color:var(--brand-text)">13</span>万円</p><p class="s" style="color:var(--text)">※自宅開業・家賃なしの場合</p></div></div>
+      <p class="a fd" style="--d:2.2s;text-align:center;font-size:22px;font-weight:700;margin-top:16px">月謝は各校で自由に設定できます</p>
+    </div>
+    <div class="a fd" style="--d:1s;background:var(--brand-text);border-radius:2px"></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+      <p class="a" style="--d:2.2s;font-size:57px;font-weight:700">収益率</p>
+      <div style="display:flex;align-items:center;gap:40px">
+        <div class="a pop" style="--d:2.4s;width:340px;height:340px;border-radius:50%;background:var(--brand-light);box-shadow:inset 0 0 0 4px var(--brand-text);display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <p style="font-size:44px;font-weight:700;line-height:1">約</p>
+          <p style="font-weight:700;line-height:1;color:var(--brand-text)"><span class="count" data-to="87" style="font-size:150px">87</span><span style="font-size:64px">%</span></p>
+        </div>
+        <p class="a" style="--d:2.8s;font-size:48px;font-weight:700">の<span class="mk anim" style="--d:3.2s">収益率</span>です！</p>
+      </div>
+      <div class="a" style="--d:3.2s;display:flex;align-items:center;gap:32px">
+        <div class="card center" style="padding:16px 32px"><p style="font-size:24px;font-weight:700">運用費<br>合計2万円</p></div>
+        <p style="font-size:32px;font-weight:700">13万円 ÷ 15万円 ＝ 約86.7%</p>
+      </div>
+      <div class="a" style="--d:3.6s;display:flex;align-items:center;gap:16px;background:var(--surface);border:2px solid var(--brand-text);border-radius:999px;padding:16px 32px">
+        <span class="icn" style="width:44px;height:44px;font-size:28px;background:var(--brand-text);color:#fff;box-shadow:none"><svg class="i"><use href="#i-check"/></svg></span>
+        <p style="font-size:26px;font-weight:700">運用費を差し引いても、しっかり収益を確保できます</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">11</span></div>
+</section>
+
+<!-- ============ 12 始めやすい制度 ============ -->
+<section class="slide" aria-label="12 始めやすい制度">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">COMPARE</span><h2>始めやすい制度</h2></div>
+  <div style="position:absolute;right:120px;top:72px;z-index:3;transform:rotate(-4deg)"><div class="a pop" style="--d:2.2s;width:300px;height:190px;border-radius:50% 50% 46% 54% / 55% 52% 48% 45%;background:#FFF6C7;border:3px solid #B78F00;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <p style="font-size:30px;font-weight:700;line-height:1.3">認定講習</p>
+    <p style="font-size:26px;font-weight:700;line-height:1.3">先着<span style="font-size:48px;color:var(--brand-text)">5</span>校まで無料</p>
+  </div></div>
+  <div class="body" style="top:232px">
+    <div class="card w a fd" style="--d:.2s;height:100%;padding:40px 48px;border-color:var(--border)">
+      <p class="a" style="--d:.3s;text-align:center;margin-bottom:24px"><span class="pill dk" style="font-size:28px;padding:8px 40px">一般的なフランチャイズと本制度の違い</span></p>
+      <div style="display:grid;grid-template-columns:360px 1fr 1fr;gap:16px 24px;align-items:stretch">
+        <div></div>
+        <div class="a" style="--d:.5s;background:#F2ECE2;border-radius:16px;padding:16px;text-align:center"><p style="font-size:32px;font-weight:700">一般的なフランチャイズ</p></div>
+        <div class="a" style="--d:.5s;background:var(--brand);box-shadow:inset 0 0 0 3px var(--brand-text);border-radius:16px;padding:16px;text-align:center"><p style="font-size:32px;font-weight:700;color:#1A1A1A">本制度</p></div>
+
+        <div class="a lf" style="--d:.8s;background:#F2ECE2;border-radius:16px;display:flex;align-items:center;gap:16px;padding:16px 24px"><svg class="i" style="font-size:48px;color:var(--text-sub)"><use href="#i-coin"/></svg><p style="font-size:30px;font-weight:700">初期費用</p></div>
+        <div class="a" style="--d:1s;border:2px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center"><p>加盟金のみで<br>100〜300万円が相場</p></div>
+        <div class="a zm" style="--d:1.2s;background:var(--brand-light);border:2px solid var(--brand-text);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:16px;padding:16px"><span class="icn" style="width:44px;height:44px;font-size:28px;background:var(--brand-text);color:#fff;box-shadow:none"><svg class="i"><use href="#i-check"/></svg></span><p style="font-size:34px;font-weight:700">加盟金なし</p></div>
+
+        <div class="a lf" style="--d:1.4s;background:#F2ECE2;border-radius:16px;display:flex;align-items:center;gap:16px;padding:16px 24px"><svg class="i" style="font-size:48px;color:var(--text-sub)"><use href="#i-cal"/></svg><p style="font-size:30px;font-weight:700">毎月の支払い</p></div>
+        <div class="a" style="--d:1.6s;border:2px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center"><p>売上に応じたロイヤリティ</p></div>
+        <div class="a zm" style="--d:1.8s;background:var(--brand-light);border:2px solid var(--brand-text);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:16px;padding:16px"><span class="icn" style="width:44px;height:44px;font-size:28px;background:var(--brand-text);color:#fff;box-shadow:none"><svg class="i"><use href="#i-check"/></svg></span><p style="font-size:34px;font-weight:700">提携料 5,000円のみ</p></div>
+
+        <div class="a lf" style="--d:2s;background:#F2ECE2;border-radius:16px;display:flex;align-items:center;gap:16px;padding:16px 24px"><svg class="i" style="font-size:48px;color:var(--text-sub)"><use href="#i-school"/></svg><p style="font-size:30px;font-weight:700">スクール名</p></div>
+        <div class="a" style="--d:2.2s;border:2px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center"><p>本部のブランド名</p></div>
+        <div class="a zm" style="--d:2.4s;background:var(--brand-light);border:2px solid var(--brand-text);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:16px;padding:16px"><span class="icn" style="width:44px;height:44px;font-size:28px;background:var(--brand-text);color:#fff;box-shadow:none"><svg class="i"><use href="#i-check"/></svg></span><p style="font-size:34px;font-weight:700">あなたの学校の名前</p></div>
+      </div>
+      <div class="a fd" style="--d:2.8s;margin:24px 0 0 384px">
+        <p class="s" style="color:var(--text)">※東京都では条件を満たすと、保護者に月額最大2万円の補助あり（地域により制度は異なります）</p>
+        <p class="s" style="color:var(--text)">※一般的なフランチャイズの金額は、公開情報に基づく目安です</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">12</span></div>
+</section>
+
+<!-- ============ 13 なぜ月5,000円 ============ -->
+<section class="slide" aria-label="13 なぜ月5,000円でできるのか">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">WHY 5,000 YEN</span><h2>なぜ、月5,000円でできるのか</h2></div>
+  <div class="body">
+    <p class="a center" style="--d:.3s;font-size:34px;font-weight:700">私たちが目指しているのは、<span class="mk anim" style="--d:.9s">加盟金やロイヤリティで潤うことではありません。</span></p>
+    <div style="display:grid;grid-template-columns:620px 1fr;gap:64px;margin-top:48px;align-items:center">
+      <div class="ph blob3 a zm" style="--d:.6s;height:540px">
+        <img src="img/laughing_kids.webp" alt="笑い合う3人の子どもたち">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <div class="card a rt" style="--d:1.3s;display:flex;align-items:center;gap:32px;padding:32px 40px"><span class="pill dk" style="font-size:28px;padding:8px 20px">1</span><p style="font-size:30px">理念に共感する仲間が全国に増え、<br>学校同士のコミュニティができること</p></div>
+        <div class="card a rt" style="--d:1.7s;display:flex;align-items:center;gap:32px;padding:32px 40px"><span class="pill dk" style="font-size:28px;padding:8px 20px">2</span><p style="font-size:30px">B.Bgarden の教育をより<br>多くの子どもたちに届けられること</p></div>
+        <div class="card a rt" style="--d:2.1s;display:flex;align-items:center;gap:32px;padding:32px 40px"><span class="pill dk" style="font-size:28px;padding:8px 20px">3</span><div><p style="font-size:30px">コミュニティから、<br>さまざまな挑戦が生まれること</p><p class="s" style="color:var(--text)">（新規事業の創設、合同イベント、教材の共同開発など）</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">13</span></div>
+</section>
+
+<!-- ============ 14 開業までの流れ ============ -->
+<section class="slide" aria-label="14 開業までの流れ">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">FLOW</span><h2>開業までの流れ</h2></div>
+  <div class="body" id="flow" style="display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr 64px 1fr;grid-template-rows:1fr 80px 1fr;align-items:stretch;left:160px;right:160px"></div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">14</span></div>
+</section>
+
+<!-- ============ 15 認定講習 ============ -->
+<section class="slide" aria-label="15 認定講習で開業前に知っておくべきことの全体像がわかる">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">LECTURE</span><h2>認定講習で、開業前に知っておくべきことの全体像がわかる</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 400px;gap:48px">
+    <div>
+      <p class="a" style="--d:.2s;font-size:24px">元高校教師として教育現場に立ち、いまフリースクールを運営する代表が、<br>現場で積み重ねてきた知見を1時間に凝縮。<br>成功事例や失敗談も交えながら、リアルにお伝えします。</p>
+      <p class="a" style="--d:.5s;margin:24px 0 16px"><span class="pill dk">学べること</span></p>
+      <div id="learn" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="a pop" style="--d:2s;width:400px;height:400px;border-radius:50%;background:#FFF6C7;border:4px solid #B78F00;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <p style="font-size:26px;font-weight:700"><s>通常15,000円（税抜）</s></p>
+        <svg class="i" style="font-size:36px;margin:4px 0"><use href="#i-down"/></svg>
+        <p style="font-size:30px;font-weight:700">先着 <span style="font-size:64px;color:var(--brand-text)">5</span> 校まで</p>
+        <p style="font-size:96px;font-weight:700;line-height:1.2;color:var(--brand-text)">無料</p>
+      </div>
+    </div>
+  </div>
+  <div class="a" style="--d:2.6s;position:absolute;left:96px;right:96px;bottom:96px;display:flex;align-items:center;gap:16px;z-index:2;background:var(--surface);border:2px solid var(--brand-text);border-radius:16px;padding:16px 32px">
+    <svg class="i" style="font-size:48px;color:var(--brand-text)"><use href="#i-shield"/></svg>
+    <p style="font-size:24px"><b>認定の条件はひとつのみ。</b><span class="mk">子どもの安全に関する誓約（体罰・ハラスメントの防止、保険への加入など）</span>に同意いただくことです</p>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">15</span></div>
+</section>
+
+<!-- ============ 16 開業支援サポーター制度 ============ -->
+<section class="slide" aria-label="16 開業支援サポーター制度">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">SUPPORT</span><h2>開業支援サポーター制度</h2></div>
+  <div class="body" style="top:200px">
+    <p class="a center" style="--d:.2s;font-size:36px;font-weight:700">あなたのペースや目標に合わせて選べる <span style="font-size:64px;color:var(--brand-text)">3</span> つのプラン</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px">
+      <div class="card w a" style="--d:.5s;padding:0;overflow:hidden;text-align:center;border-color:var(--border)">
+        <p style="background:var(--brand-light);font-size:34px;font-weight:700;padding:16px;border-bottom:2px solid var(--brand-text)">ライトプラン</p>
+        <div style="padding:24px 32px">
+          <svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-bulb"/></svg>
+          <p style="font-size:24px;color:var(--text-sub);min-height:80px">まずは自分で開業したい方向け</p>
+          <p style="font-size:57px;font-weight:700;line-height:1.3"><span class="mk anim" style="--d:1.4s">5万円</span></p>
+          <p style="font-size:24px;margin-top:16px;display:flex;gap:12px;justify-content:center"><svg class="i" style="font-size:32px;color:var(--brand-text)"><use href="#i-check"/></svg>運営ノウハウを学び、<br>自分の力で開業する</p>
+        </div>
+      </div>
+      <div class="card w a" style="--d:.8s;padding:0;overflow:visible;text-align:center;border:4px solid var(--brand-text);position:relative">
+        <span style="position:absolute;left:0;right:0;top:-28px;display:flex;justify-content:center"><span class="pill a pop" style="--d:1.8s;background:var(--accent);color:var(--text);border-color:#5C4A3A;font-size:24px"><svg class="i"><use href="#i-star"/></svg>おすすめ</span></span>
+        <p style="background:var(--brand);font-size:34px;font-weight:700;padding:16px;color:#1A1A1A;border-radius:20px 20px 0 0;border-bottom:2px solid var(--brand-text)">ノーマルプラン</p>
+        <div style="padding:24px 32px">
+          <svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-person-pc"/></svg>
+          <p style="font-size:24px;color:var(--text-sub);min-height:80px">集客導線（ホームページ・LP）まで<br>一緒につくりたい方向け</p>
+          <p style="font-size:57px;font-weight:700;line-height:1.3"><span class="mk anim" style="--d:1.6s">15万円</span></p>
+          <p style="font-size:24px;margin-top:16px;display:flex;gap:12px;justify-content:center"><svg class="i" style="font-size:32px;color:var(--brand-text)"><use href="#i-check"/></svg>集客用のホームページ（LP）まで<br>一緒につくる</p>
+        </div>
+      </div>
+      <div class="card w a" style="--d:1.1s;padding:0;overflow:hidden;text-align:center;border-color:var(--border)">
+        <p style="background:var(--brand-dark);color:#fff;font-size:34px;font-weight:700;padding:16px">プレミアムプラン</p>
+        <div style="padding:24px 32px">
+          <svg class="i" style="font-size:72px;color:var(--brand-text)"><use href="#i-handshake"/></svg>
+          <p style="font-size:24px;color:var(--text-sub);min-height:80px">手厚いサポートで<br>失敗したくない方向け</p>
+          <p style="font-size:57px;font-weight:700;line-height:1.3"><span class="mk anim" style="--d:1.8s">30万円</span></p>
+          <p style="font-size:24px;margin-top:16px;display:flex;gap:12px;justify-content:center"><svg class="i" style="font-size:32px;color:var(--brand-text)"><use href="#i-check"/></svg>B.Bgarden の実践をすべて伝授！<br>1人目の生徒獲得まで伴走します<br>（毎月2名限定）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="a" style="--d:2.2s;position:absolute;left:200px;right:200px;bottom:80px;display:flex;align-items:center;gap:24px;z-index:2">
+    <div class="ph" style="width:120px;height:120px;border-radius:50%;flex:none"><img src="img/endo.webp" alt="代表 遠藤" style="object-position:50% 28%"></div>
+    <div style="flex:1;background:#FFF6C7;border-radius:999px;padding:20px 48px;text-align:center"><p style="font-size:36px;font-weight:700">代表の遠藤が直接、じっくり開業支援します！</p></div>
+  </div>
+</section>
+
+<!-- ============ 17 受けられること ============ -->
+<section class="slide" aria-label="17 パートナーになると受けられること">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">BENEFITS</span><h2>パートナーになると受けられること</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 720px;gap:64px;align-items:center">
+    <div class="card" style="padding:56px 56px 32px">
+      <ul class="ckl">
+        <li class="a lf" style="--d:.5s"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span>月1回の交流会・イベントへの参加</li>
+        <li class="a lf" style="--d:.8s"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span>B.Bgarden の教育コンテンツ</li>
+        <li class="a lf" style="--d:1.1s"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span>留学の機会</li>
+        <li class="a lf" style="--d:1.4s"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span>運営の相談、提携校同士の情報交換</li>
+        <li class="a lf" style="--d:1.7s"><span class="icn"><svg class="i"><use href="#i-check"/></svg></span>出席扱いの報告書や助成金など、制度面の相談</li>
+      </ul>
+    </div>
+    <div class="ph blob1 a zm" style="--d:.2s;height:700px">
+      <img src="img/teacher_laptop.webp" alt="パソコンを囲んで笑顔で学ぶ先生と子どもたち">
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">17</span></div>
+</section>
+
+<!-- ============ 18 代表とB.Bgarden ============ -->
+<section class="slide" aria-label="18 代表とB.Bgardenについて">
+  <div class="deco c1" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">PROFILE</span><h2>代表と B.Bgarden について</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:760px 1fr;gap:56px">
+    <div class="ph r24 a zm" style="--d:.2s">
+      <img src="img/bbgarden_class.jpg" alt="B.Bgarden フリースクールの教室。黄色い壁と白い机">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card w a" style="--d:.5s;display:flex;gap:32px;align-items:center;padding:32px 40px;border-color:#D9D2C5">
+        <ul style="list-style:none;flex:1">
+          <li style="font-size:26px;line-height:1.6;margin-bottom:12px"><b style="font-size:30px">遠藤 大樹</b><br><span style="color:var(--text-sub)">B.Bgarden フリースクール 代表</span></li>
+          <li style="font-size:24px;line-height:1.6;margin-bottom:8px;padding-left:28px;position:relative"><span style="position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--brand-text)"></span>元高校教師（社会科・高校野球指導者）。倍率20倍以上の採用試験を突破。</li>
+          <li style="font-size:24px;line-height:1.6;padding-left:28px;position:relative"><span style="position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--brand-text)"></span>31歳でITエンジニアへ転身。フィリピン・セブ島でエンジニア講師と留学サービスの立ち上げを経験。</li>
+        </ul>
+        <div class="ph blob2" style="width:240px;height:280px;flex:none"><img src="img/endo.webp" alt="代表 遠藤大樹" style="object-position:50% 30%"></div>
+      </div>
+      <div class="card a rt" style="--d:1s;padding:24px 40px"><p style="font-size:28px;font-weight:700">B.Bgarden フリースクール：東京都三鷹市（2026年4月開校）</p></div>
+      <div class="a zm" style="--d:1.4s;background:var(--brand-dark);border-radius:24px;padding:32px 40px;text-align:center"><p style="font-size:24px;color:#fff;letter-spacing:.2em">CONCEPT</p><p style="font-size:40px;font-weight:700;color:#fff">学校に行けなくても、世界に行ける</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">18</span></div>
+</section>
+
+<!-- ============ 19 よくある質問 ============ -->
+<section class="slide" aria-label="19 よくある質問">
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a"><span class="lab">FAQ</span><h2>よくある質問</h2></div>
+  <div class="body" id="faq" style="display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;align-content:center"></div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">19</span></div>
+</section>
+
+<!-- ============ 20 初期パートナー募集 ============ -->
+<section class="slide" aria-label="20 初期パートナー募集について">
+  <div class="ph blob2 a zm" style="--d:.2s;position:absolute;right:80px;top:250px;width:760px;height:600px">
+    <img src="img/jumping_kids.jpg" alt="晴れた公園の芝生でジャンプする子どもたち">
+  </div>
+  <div class="deco c2" aria-hidden="true"></div>
+  <div class="hd a" style="right:920px"><span class="lab">JOIN US</span><h2>初期パートナー募集について</h2></div>
+  <div class="body" style="right:900px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <p class="a zm" style="--d:.4s;font-size:57px;font-weight:700;color:var(--brand-text)">初期パートナー募集中！</p>
+    <p class="a" style="--d:.8s;font-size:28px;margin-top:24px">1年後には<b class="mk anim" style="--d:1.3s">10校が集まる合同イベント</b>の開催を目指しています。<br>その最初の仲間になりませんか？</p>
+    <div class="card a" style="--d:1.4s;margin-top:40px;padding:24px 48px"><p style="font-size:28px;font-weight:700">認定講習：<s style="font-weight:400">通常15,000円（税抜）</s> → <span class="mk">先着5校まで無料</span></p></div>
+    <div style="display:flex;gap:64px;margin-top:48px">
+      <div class="a pop center" style="--d:1.8s"><div class="icn soft" style="width:128px;height:128px;font-size:72px;border-radius:32px"><svg class="i"><use href="#i-line"/></svg></div><p style="font-size:24px;font-weight:700;margin-top:8px">LINE</p></div>
+      <div class="a pop center" style="--d:2s"><div class="icn soft" style="width:128px;height:128px;font-size:72px;border-radius:32px"><svg class="i"><use href="#i-mail"/></svg></div><p style="font-size:24px;font-weight:700;margin-top:8px">メール</p></div>
+      <div class="a pop center" style="--d:2.2s"><div class="icn soft" style="width:128px;height:128px;font-size:72px;border-radius:32px"><svg class="i"><use href="#i-qr"/></svg></div><p style="font-size:24px;font-weight:700;margin-top:8px">SNS<br><span class="s">【2次元コード】</span></p></div>
+    </div>
+    <p class="a" style="--d:2.6s;font-size:34px;font-weight:700;margin-top:32px">まずはお気軽に、個別相談でお話を聞かせてください</p>
+  </div>
+  <div class="foot"><span>ちいさな学校ネット</span><span class="pn">20</span></div>
+</section>
+
+</main>
+
+<div class="ui" role="group" aria-label="スライド操作">
+  <button id="prev" aria-label="前のスライド">‹</button>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 20</span>
+  <button id="next" aria-label="次のスライド">›</button>
+  <button id="fs" aria-label="全画面表示">⤢</button>
+</div>
+<div class="bar" id="bar"></div>
+
+<script>
+/* ---------- 図の組み立て ---------- */
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+
+// 08 ネットワーク（8校の輪）
+(()=>{
+  const L=document.getElementById('net-lines'),N=document.getElementById('net-nodes');
+  const cx=380,cy=380,R=290,pts=[];
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+  pts.forEach((p,i)=>{
+    const q=pts[(i+1)%8];
+    el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],class:'draw',pathLength:1,style:`--d:${1+i*.12}s`},L);
+    el('line',{x1:p[0],y1:p[1],x2:cx,y2:cy,class:'draw',pathLength:1,'stroke-dasharray':'1','stroke-opacity':.45,style:`--d:${1.6+i*.08}s`},L);
+  });
+  const ring=['#507500','#B78F00','#5C4A3A','#507500','#B78F00','#5C4A3A','#507500','#B78F00'];
+  pts.forEach((p,i)=>{
+    const g=el('g',{class:'a pop',style:`--d:${.3+i*.1}s;transform-origin:${p[0]}px ${p[1]}px;transform-box:view-box`},N);
+    el('circle',{cx:p[0],cy:p[1],r:66,fill:'#fff',stroke:ring[i],'stroke-width':5},g);
+    el('use',{href:'#i-school',x:p[0]-38,y:p[1]-40,width:76,height:76,fill:'none',stroke:'#3D3229','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  });
+  const c=el('g',{class:'a pop',style:`--d:2.2s;transform-origin:${cx}px ${cy}px;transform-box:view-box`},N);
+  el('circle',{cx,cy,r:40,fill:'#78C802',stroke:'#507500','stroke-width':4},c);
+  el('use',{href:'#i-hands',x:cx-26,y:cy-26,width:52,height:52,fill:'none',stroke:'#1A1A1A','stroke-width':1.8,'stroke-linecap':'round'},c);
+})();
+
+// 09 ハブ図
+(()=>{
+  const H=document.getElementById('hub');
+  const C=[600,210];
+  const svc=[['#i-book','#78C802','#1A1A1A'],['#i-code','#FFEB3B','#1A1A1A'],['#i-suitcase','#5C4A3A','#fff']];
+  const rows=[70,210,350];
+  const node=(x,y,r,fill,stroke,icon,ic,d)=>{
+    const g=el('g',{class:'a pop',style:`--d:${d}s;transform-origin:${x}px ${y}px;transform-box:view-box`},H);
+    el('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':3},g);
+    el('use',{href:icon,x:x-r*.55,y:y-r*.55,width:r*1.1,height:r*1.1,fill:'none',stroke:ic,'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  };
+  [-1,1].forEach(side=>{
+    rows.forEach((y,i)=>{
+      const sx=C[0]+side*(i===1?210:180), ox=C[0]+side*(i===1?400:370);
+      // 線：中心→サービス→学校
+      const a=Math.atan2(y-C[1],sx-C[0]);
+      el('line',{x1:C[0]+Math.cos(a)*92,y1:C[1]+Math.sin(a)*92,x2:sx-Math.cos(a)*52,y2:y-Math.sin(a)*52,stroke:'#507500','stroke-width':4,'data-mk':'url(#ah)',class:'draw',pathLength:1,style:`--d:${.6+i*.15}s`},H);
+      el('line',{x1:sx+side*52,y1:y,x2:ox-side*48,y2:y,stroke:'#507500','stroke-width':4,'data-mk':'url(#ah)',class:'draw',pathLength:1,style:`--d:${1.1+i*.15}s`},H);
+      node(sx,y,48,svc[i][1],svc[i][1]==='#5C4A3A'?'#5C4A3A':'#507500',svc[i][0],svc[i][2],.7+i*.15);
+      node(ox,y,44,'#fff','#949494','#i-home','#3D3229',1.3+i*.15);
+    });
+  });
+  node(C[0],C[1],90,'#fff','#507500','#i-school','#3D3229',.2);
+})();
+
+// 14 開業までの流れ
+(()=>{
+  const F=document.getElementById('flow');
+  const st=[['個別相談','#i-chat'],['事前資料','#i-dochand'],['認定講習<br><span style="font-size:22px">（オンライン1時間）</span>','#i-laptop'],['面談<span style="font-size:22px">（30分）</span>','#i-video'],
+            ['認定','#i-badge'],['開業コンサル<br><span style="font-size:22px">（必要に応じてのみ）</span>','#i-handshake'],['開校','#i-school'],['交流会に参加','#i-meet']];
+  const pos=[[1,1],[3,1],[5,1],[7,1],[7,3],[5,3],[3,3],[1,3]];
+  st.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='card a zm center';
+    d.style.cssText=`--d:${.3+i*.3}s;grid-column:${pos[i][0]};grid-row:${pos[i][1]};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;${i===7?'background:var(--brand);box-shadow:inset 0 0 0 3px var(--brand-text)':''}`;
+    d.innerHTML=`<span style="width:56px;height:56px;border-radius:50%;border:3px solid var(--brand-text);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:${i===7?'#1A1A1A':'var(--brand-text)'};${i===7?'border-color:#1A1A1A':''}">${i+1}</span>
+      <p style="font-size:30px;font-weight:700;line-height:1.35${i===7?';color:#1A1A1A':''}">${s[0]}</p>
+      <svg class="i" style="font-size:64px;color:${i===7?'#1A1A1A':'var(--text-sub)'}"><use href="${s[1]}"/></svg>`;
+    F.appendChild(d);
+  });
+  const ar=[[2,1,'→'],[4,1,'→'],[6,1,'→'],[7,2,'↓'],[6,3,'←'],[4,3,'←'],[2,3,'←']];
+  ar.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='a fd';d.setAttribute('aria-hidden','true');
+    d.style.cssText=`--d:${.5+i*.3}s;grid-column:${a[0]};grid-row:${a[1]};display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:var(--brand-text)`;
+    d.textContent=a[2];F.appendChild(d);
+  });
+})();
+
+// 15 学べること
+(()=>{
+  const W=document.getElementById('learn');
+  [['不登校の子どもと<br>家庭の実情','#i-pc'],['子どもとの関わり方','#i-child'],['フリースクールの形態','#i-doc'],
+   ['運営の注意点と<br>トラブル対応','#i-alert'],['学校との連携<br><span style="font-size:20px;font-weight:400">出席扱いを認めてもらいやすくするコツ</span>','#i-calcheck'],['助成金制度','#i-cap']]
+  .forEach((x,i)=>{
+    const d=document.createElement('div');
+    d.className='card a pop center';
+    d.style.cssText=`--d:${.7+i*.18}s;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px`;
+    d.innerHTML=`<p style="font-size:26px;font-weight:700;line-height:1.4">${x[0]}</p><svg class="i" style="font-size:52px;color:var(--brand-text)"><use href="${x[1]==='#i-doc'?'#i-list':x[1]}"/></svg>`;
+    W.appendChild(d);
+  });
+})();
+
+// 19 FAQ
+(()=>{
+  const Q=document.getElementById('faq');
+  [['教員免許などの資格は必要ですか？','必要ありません。<br>大切なのは子どもへの思いと、安全へのお約束です'],
+   ['開業に許可は必要ですか？','一般に、フリースクールの開設に国の認可は必要ありません。<br>ただし助成の対象になるには、自治体ごとの要件があります'],
+   ['自宅でも開業できますか？','はい。<br>自宅の一室から始めることができます'],
+   ['途中でやめることはできますか？','長期契約の縛りはありません']]
+  .forEach((x,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='display:flex;flex-direction:column;gap:16px';
+    d.innerHTML=`<div class="a rt" style="--d:${.3+i*.5}s;display:flex;gap:20px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:24px 24px 24px 8px;padding:20px 28px">
+        <span style="flex:none;width:56px;height:56px;border-radius:12px;background:var(--brand-dark);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center">Q</span>
+        <p style="font-size:28px;font-weight:700">${x[0]}</p></div>
+      <div class="a lf" style="--d:${.55+i*.5}s;display:flex;gap:20px;align-items:center;background:var(--brand-light);border-radius:24px 24px 8px 24px;padding:20px 28px;margin-left:48px">
+        <span style="flex:none;width:56px;height:56px;border-radius:12px;background:var(--brand);box-shadow:inset 0 0 0 3px var(--brand-text);color:#1A1A1A;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center">A</span>
+        <p style="font-size:24px">${x[1]}</p></div>`;
+    Q.appendChild(d);
+  });
+})();
+
+/* ---------- スライド操作 ---------- */
+const deck=document.getElementById('deck');
+const slides=[...document.querySelectorAll('.slide')];
+const cnt=document.getElementById('cnt'),bar=document.getElementById('bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0;
+
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+function countUp(s){
+  s.querySelectorAll('.count').forEach(c=>{
+    const to=+c.dataset.to;
+    if(reduce){c.textContent=to;return;}
+    const p=c.closest('[style*="--d"]');const delay=p?parseFloat(getComputedStyle(p).getPropertyValue('--d'))*1000||0:0;
+    c.textContent='0';const dur=1200;
+    setTimeout(()=>{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/dur);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);},delay);
+  });
+}
+function arrows(s,on){
+  s.querySelectorAll('[data-mk]').forEach(e=>{
+    clearTimeout(e._t);e.removeAttribute('marker-end');
+    if(!on)return;
+    const d=parseFloat(getComputedStyle(e).getPropertyValue('--d'))||0;
+    if(reduce)e.setAttribute('marker-end',e.dataset.mk);
+    else e._t=setTimeout(()=>e.setAttribute('marker-end',e.dataset.mk),(d+.9)*1000);
+  });
+}
+addEventListener('beforeprint',()=>document.querySelectorAll('[data-mk]').forEach(e=>e.setAttribute('marker-end',e.dataset.mk)));
+function show(n){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>{s.classList.toggle('on',i===n);arrows(s,i===n);s.setAttribute('aria-hidden',i!==n);});
+  cur=n;cnt.textContent=`${n+1} / ${slides.length}`;bar.style.width=`${(n+1)/slides.length*100}%`;
+  history.replaceState(null,'','#'+(n+1));countUp(slides[n]);
+}
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)&&e.target.tagName!=='BUTTON'){e.preventDefault();show(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+});
+deck.addEventListener('click',e=>{if(e.clientX>innerWidth/2)show(cur+1);else show(cur-1);});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
